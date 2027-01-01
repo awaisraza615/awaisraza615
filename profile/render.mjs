@@ -65,7 +65,7 @@ function esc(value) {
 function cssAnimations(duration = 12) {
   return `
     <style>
-      @keyframes pop{0%,76%,84%,100%{opacity:0}4%,72%{opacity:1}78%,82%{opacity:.12}}
+      @keyframes pop{0%,3%{opacity:0}68%,70%{opacity:1}72%,80%{opacity:0}84%,100%{opacity:1}}
       @keyframes popBack{0%,82%,100%{opacity:1}84%,96%{opacity:0}}
       @keyframes sweep{0%,8%{transform:translateX(-140px);opacity:0}12%{opacity:.7}30%{opacity:0}100%{opacity:0}}
       .pop{transform-box:fill-box;transform-origin:center;animation:pop ${duration}s cubic-bezier(.2,.8,.2,1) infinite}
@@ -210,8 +210,32 @@ async function aboutCard(mode) {
 }
 
 function iconFor(name) {
-  const key = "si" + name.replace(/[^a-z0-9]/gi, "").replace(/^[0-9]/, "n$&").replace(/^[a-z]/, c => c.toUpperCase());
-  return icons[key] || null;
+  const aliases = {
+    openai: "openai",
+    linkedin: "linkedin",
+    github: "github",
+    instagram: "instagram",
+    email: "email",
+    java: "openjdk",
+    "c++": "cplusplus",
+    android: "android",
+    xcode: "xcode"
+  };
+  const normalized = aliases[name.toLowerCase()] ||
+    name.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+  for (const [exportName, icon] of Object.entries(icons)) {
+    if (!icon || typeof icon !== "object" || typeof icon.path !== "string") continue;
+    const exportNormalized = exportName
+      .replace(/^si/, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, "");
+    const titleNormalized = String(icon.title || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, "");
+    if (exportNormalized === normalized || titleNormalized === normalized) return icon;
+  }
+  return null;
 }
 
 async function stackCard(mode) {
@@ -221,11 +245,17 @@ async function stackCard(mode) {
   let tiles = "";
   names.forEach((name, i) => {
     const col = i % 8, row = Math.floor(i / 8);
-    const x = 42 + col * 150, y = 78 + row * 138;
+    const x = 49 + col * 150, y = 78 + row * 138;
     const icon = iconFor(name);
     let logo = `<circle cx="${x + 75}" cy="${y + 42}" r="22" fill="${p.border}"/><path d="M${x + 63} ${y + 42}h24M${x + 75} ${y + 30}v24" stroke="${p.secondary}" stroke-width="3"/>`;
+    if (name === "OpenAI") {
+      logo = `<g fill="none" stroke="${p.text}" stroke-width="4" stroke-linejoin="round">
+        <path d="M${x + 58} ${y + 28}l17-10 17 10v20l-17 10-17-10z"/>
+        <path d="M${x + 58} ${y + 28}l17 10 17-10M${x + 75} ${y + 38}v20"/>
+      </g>`;
+    }
     if (icon) {
-      logo = `<g transform="translate(${x + 53} ${y + 20}) scale(.38)"><path d="${icon.path}" fill="${p.text}"/></g>`;
+      logo = `<g transform="translate(${x + 52} ${y + 19}) scale(1.45)"><path d="${icon.path}" fill="${p.text}"/></g>`;
     }
     tiles += `<g class="pop" style="animation-delay:${i * 0.08}s">
       <rect x="${x}" y="${y}" width="132" height="120" rx="12" fill="${p.card}" stroke="${p.border}" stroke-width="2"/>
@@ -294,20 +324,38 @@ async function streakCard(mode) {
   const days = calendar.flatMap(w => w.contributionDays);
   const fontCSS = await fontStyle(days.map(d => d.date).join(" ") + "streak contributions total longest");
   let squares = "";
+  let longestStart = 0, longestLength = 0, run = 0, runStart = 0;
+  days.forEach((day, i) => {
+    if (day.contributionCount > 0) {
+      if (run === 0) runStart = i;
+      run++;
+      if (run > longestLength) {
+        longestLength = run;
+        longestStart = runStart;
+      }
+    } else {
+      run = 0;
+    }
+  });
   for (let i = 0; i < 365 && i < days.length; i++) {
     const week = Math.floor(i / 7), day = i % 7;
     const x = 42 + week * 14;
     const y = 88 + day * 14;
     const count = days[i]?.contributionCount || 0;
     const shade = count === 0 ? p.empty : p.shades[Math.min(4, Math.ceil(count / 3))];
-    squares += `<rect class="pop" style="animation-delay:${i * 0.012}s" x="${x}" y="${y}" width="11" height="11" rx="2" fill="${shade}"/>`;
+    const inLongest = i >= longestStart && i < longestStart + longestLength;
+    const highlightDelay = inLongest ? 2.5 + (i - longestStart) * 0.16 : i * 0.012;
+    const highlightShade = inLongest ? p.shades[4] : shade;
+    squares += `<rect class="pop" style="animation-delay:${highlightDelay}s" x="${x}" y="${y}" width="11" height="11" rx="2" fill="${highlightShade}"/>`;
   }
   const total = github.calendar?.totalContributions ?? sample.calendar.totalContributions;
-  let current = 0, longest = 0, run = 0;
-  for (const day of days) {
-    if (day.contributionCount > 0) { run++; longest = Math.max(longest, run); } else run = 0;
-  }
+  let current = 0;
+  const longest = longestLength;
   for (let i = days.length - 1; i >= 0 && days[i]?.contributionCount > 0; i--) current++;
+  const longestEnd = longestStart + longest - 1;
+  const formatDate = (index) => days[index]?.date
+    ? new Date(`${days[index].date}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })
+    : "";
   const stats = [
     ["total contributions", total],
     ["current streak", `${current} days`],
@@ -316,8 +364,12 @@ async function streakCard(mode) {
   let right = "";
   stats.forEach((s, i) => {
     const y = 145 + i * 78;
+    const date = i === 0 ? "" : i === 1
+      ? `through ${formatDate(days.length - 1)}`
+      : `${formatDate(longestStart)} – ${formatDate(longestEnd)}`;
     right += `<text x="800" y="${y}" fill="${p.text}" font-family="JM,monospace" font-size="28" font-weight="700">${s[1]}</text>
-      <text x="800" y="${y + 25}" fill="${p.secondary}" font-family="JM,monospace" font-size="14">${esc(s[0])}</text>`;
+      <text x="800" y="${y + 25}" fill="${p.secondary}" font-family="JM,monospace" font-size="14">${esc(s[0])}</text>
+      ${date ? `<text x="800" y="${y + 48}" fill="${p.secondary}" font-family="JM,monospace" font-size="12">${esc(date)}</text>` : ""}`;
   });
   return baseSvg(1280, 400, mode, "", `<style>${fontCSS}</style>
     <text x="42" y="48" fill="${p.text}" font-family="JM,monospace" font-size="20" font-weight="700">contribution graph</text>${sampleLabel(p)}${squares}${right}`);
@@ -356,7 +408,7 @@ async function linksCard(mode) {
     const x = 42 + i * 306;
     const icon = iconFor(name);
     const logo = icon
-      ? `<g transform="translate(${x + 38} 78) scale(.22)"><path d="${icon.path}" fill="${p.text}"/></g>`
+      ? `<g transform="translate(${x + 42} 58) scale(1.55)"><path d="${icon.path}" fill="${p.text}"/></g>`
       : `<circle cx="${x + 68}" cy="98" r="22" fill="${p.border}"/><path d="M${x + 56} 98h24M${x + 68} 86v24" stroke="${p.secondary}" stroke-width="3"/>`;
     cards += `<g class="pop" style="animation-delay:${i * 0.12}s"><rect x="${x}" y="42" width="270" height="116" rx="16" fill="${p.card}" stroke="${p.border}" stroke-width="2"/>${logo}<text x="${x + 135}" y="126" fill="${p.text}" font-family="JM,monospace" font-size="18" font-weight="600" text-anchor="middle">${name}</text></g>`;
   });
@@ -367,9 +419,30 @@ async function linkCard(key, label, mode) {
   const p = palette[mode];
   const fontCSS = await fontStyle(label);
   const icon = iconFor(label);
-  const logo = icon
-    ? `<g transform="translate(105 48) scale(.22)"><path d="${icon.path}" fill="${p.text}"/></g>`
-    : `<circle cx="126" cy="85" r="22" fill="${p.border}"/><path d="M114 85h24M126 73v24" stroke="${p.secondary}" stroke-width="3"/>`;
+  let logo;
+  if (label === "LinkedIn") {
+    logo = `<g transform="translate(92 52) scale(.82)" fill="${p.text}">
+      <circle cx="42" cy="10" r="7"/>
+      <rect x="35" y="24" width="14" height="34" rx="4"/>
+      <path d="M57 24h13v6c5-7 15-9 21-5 7 4 9 12 9 21v12H86V48c0-7-2-11-8-11-7 0-8 6-8 12v9H57z"/>
+    </g>`;
+  } else if (label === "Email") {
+    const gmail = iconFor("Gmail");
+    logo = gmail
+      ? `<g transform="translate(134 58) scale(1.10)"><path d="${gmail.path}" fill="${p.text}"/></g>`
+      : `<g fill="none" stroke="${p.text}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="104" y="48" width="86" height="58" rx="10"/>
+        <path d="M108 53l39 32 39-32"/>
+      </g>`;
+  } else if (icon) {
+    logo = `<g transform="translate(126 49) scale(1.55)"><path d="${icon.path}" fill="${p.text}"/></g>`;
+  } else {
+    logo = `<g fill="none" stroke="${p.text}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="104" y="48" width="86" height="58" rx="18"/>
+      <circle cx="147" cy="77" r="15"/>
+      <circle cx="176" cy="59" r="4" fill="${p.text}" stroke="none"/>
+    </g>`;
+  }
   return baseSvg(294, 170, mode, "", `<style>${fontCSS}</style>
     <g class="pop"><rect x="2" y="2" width="290" height="166" rx="16" fill="${p.card}" stroke="${p.border}" stroke-width="2"/>${logo}
     <text x="147" y="126" fill="${p.text}" font-family="JM,monospace" font-size="18" font-weight="600" text-anchor="middle">${esc(label)}</text></g>`);

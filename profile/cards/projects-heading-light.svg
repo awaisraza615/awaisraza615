@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="90" viewBox="0 0 1280 90" role="img">
   
     <style>
-      @keyframes pop{0%,76%,84%,100%{opacity:0}4%,72%{opacity:1}78%,82%{opacity:.12}}
+      @keyframes pop{0%,3%{opacity:0}68%,70%{opacity:1}72%,80%{opacity:0}84%,100%{opacity:1}}
       @keyframes popBack{0%,82%,100%{opacity:1}84%,96%{opacity:0}}
       @keyframes sweep{0%,8%{transform:translateX(-140px);opacity:0}12%{opacity:.7}30%{opacity:0}100%{opacity:0}}
       .pop{transform-box:fill-box;transform-origin:center;animation:pop 12s cubic-bezier(.2,.8,.2,1) infinite}

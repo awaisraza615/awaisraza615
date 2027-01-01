@@ -9,9 +9,13 @@
     body { margin: 0; background: #d8d4d1; font-family: system-ui, sans-serif; }
     main { width: 1280px; max-width: calc(100% - 32px); margin: 24px auto; }
     .mode { display: inline-block; margin: 12px 12px 12px 0; padding: 8px 12px; background: white; border-radius: 6px; }
-    .dark { background: #080506; padding: 16px; }
-    .light { background: #fff; padding: 16px; }
-    picture, img { display: block; max-width: 100%; }
+    .dark { background: #080506; padding: 16px 16px 32px; }
+    .light { background: #fff; padding: 16px 16px 32px; }
+    .card { display: block; width: 100%; margin: 0 0 8px; }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 49%)); justify-content: space-between; margin-bottom: 8px; }
+    .pair img { display: block; width: 100%; height: auto; }
+    .links { display: grid; grid-template-columns: repeat(4, minmax(0, 23%)); justify-content: space-between; margin-bottom: 8px; }
+    .links img { display: block; width: 100%; height: auto; }
   </style>
 </head>
 <body>
@@ -20,11 +24,26 @@
     <div class="mode">Dark</div><section class="dark" id="dark"></section>
   </main>
   <script>
-    const names = ["header","about","stack","stats","languages","streak","projects-heading","project-1","project-2","project-3","project-4","link-instagram","link-github","link-linkedin","link-email","footer"];
-    for (const name of names) {
-      document.querySelector("#light").insertAdjacentHTML("beforeend", `<img alt="${name} card" src="/profile/cards/${name}-light.svg" style="margin-bottom:8px">`);
-      document.querySelector("#dark").insertAdjacentHTML("beforeend", `<img alt="${name} card" src="/profile/cards/${name}-dark.svg" style="margin-bottom:8px">`);
+    const full = ["header", "about", "stack"];
+    const pairs = [["stats", "languages"], ["projects-heading", null], ["project-1", "project-2"], ["project-3", "project-4"]];
+    const linkNames = ["link-instagram", "link-github", "link-linkedin", "link-email"];
+
+    function addSection(container, mode) {
+      full.forEach(name => {
+        container.insertAdjacentHTML("beforeend", `<img class="card" alt="${name} card" src="/profile/cards/${name}-${mode}.svg">`);
+      });
+      container.insertAdjacentHTML("beforeend", `<div class="pair">${["stats", "languages"].map(name => `<img alt="${name} card" src="/profile/cards/${name}-${mode}.svg">`).join("")}</div>`);
+      container.insertAdjacentHTML("beforeend", `<img class="card" alt="streak card" src="/profile/cards/streak-${mode}.svg">`);
+      container.insertAdjacentHTML("beforeend", `<img class="card" alt="projects heading card" src="/profile/cards/projects-heading-${mode}.svg">`);
+      [["project-1", "project-2"], ["project-3", "project-4"]].forEach(pair => {
+        container.insertAdjacentHTML("beforeend", `<div class="pair">${pair.map(name => `<img alt="${name} card" src="/profile/cards/${name}-${mode}.svg">`).join("")}</div>`);
+      });
+      container.insertAdjacentHTML("beforeend", `<div class="links">${linkNames.map(name => `<img alt="${name} card" src="/profile/cards/${name}-${mode}.svg">`).join("")}</div>`);
+      container.insertAdjacentHTML("beforeend", `<img class="card" alt="footer card" src="/profile/cards/footer-${mode}.svg">`);
     }
+
+    addSection(document.querySelector("#light"), "light");
+    addSection(document.querySelector("#dark"), "dark");
   </script>
 </body>
 </html>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="90" viewBox="0 0 1280 90" role="img">
+  
+    <style>
+      @keyframes pop{0%,76%,84%,100%{opacity:0}4%,72%{opacity:1}78%,82%{opacity:.12}}
+      @keyframes popBack{0%,82%,100%{opacity:1}84%,96%{opacity:0}}
+      @keyframes sweep{0%,8%{transform:translateX(-140px);opacity:0}12%{opacity:.7}30%{opacity:0}100%{opacity:0}}
+      .pop{transform-box:fill-box;transform-origin:center;animation:pop 12s cubic-bezier(.2,.8,.2,1) infinite}
+      .sweep{animation:sweep 12s ease-in-out infinite}
+      @media(prefers-reduced-motion:reduce){.pop,.sweep{animation:none!important}.pop{opacity:1}.sweep{display:none}}
+    </style>
+  <style></style>
+  <rect width="1280" height="90" rx="18" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="2"/>
+  <style>@font-face{font-family:'JM';src:url(data:font/woff2;base64,d09GMgABAAAAAASIAA8AAAAACLAAAAQxAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGiIbHhwoBmA/U1RBVF4AVBEICoYMhSALGAABNgIkAywEIAWEPgcgGyUHUVRQ7pJ9cWAbwxo7xF1bNCrFQbNyzodhGkefnfFdFt8E/9Ca+f7MJr3MHCDUIZGt7J5NCsC6kkARBVpWpKuA/n6ufIdE+ZBkgfgvUDbJ7hVYWCThW2c61Z1qsj0K2rVNbEkmYQLNCzyQXprMWjdNTeD9gdPpXs8K/F3gvnF0P+5YH7N/gUr86jt2cZgPaJwFlljuLeoNdCqcoxQCsgEAg0VYRIQIogcxhABHtUl1o8eaXNBKAPD/BoAAR6tl9QDd/rOiWoZuAJzzgVmoPUTAxM18gEnzdi1lfwwHDMRoTMUPmrgAuMMq1fnnXxLsH/Wcpe70pwyY1vq3QL0mhMjCAMUagGb129Zlq3XAhhsv1uUhWg1rxiKM8gEAARYwCrQHzA3AnC9qKaB7ABjAcvbL5zUy3J8t8VLAKkxeRbUbnLgShV5/JzvaoQ4SDSqEd3seAB6AUkA28AM0cQ9nY4IGFaZF9EW14y63sLu8u3SrKHtFPJ2WujMZn0jNcefSLp6EMOUTmSafTAKxFGS/cp7VEYvUjYfmzFG4nKxTThAmHbYnrLxzAZdfGKbmRDy+/Ulu9xa7eFod7XPwYkCeMTvo3iJmBZ76y1p/9In3iWdZt/p60mnB1jDd4I5dc+6xG4RX+7hTKcKky4mnFfL4FuBJZ0Lv2fTdUvdtn7hJeCNhp40m9o4i5CUtvJBIoyqr9wYW8enphUi5V5zIX5zis4VAvVdlsNFGYgeHEfQSCzs+ckiHcdxzlLxIuDr8mwq0ClXbCl0iWOSuiEimmsCVc5xAr779dOCW+C2ZwUYLje4dRshTKuz5qCcWJs+ISA6xXhCCn+IBuzinnsUlDYJ9D+T6B5FDJzgTxegXtBm07Z3yTj03OFh3//Ptn2Eev8SO+NkJEbmX3H8FiS83NIn9poDJmy6G5wJjhBPOz7CIIzDecuqY7zEGQmRz/eh8ceHX+g5bl0WnMYRtkWVrVP8xYMn/f62112eN2y9N6JifM32SzhTzJCC7LUaRfzfz3fGF797PfD9q2OBDDth4c/aa2pkNDTNra2ZQ3wqNQBQ3h14AczLpvo0hwPRtXDbJ/zuaN/hflrXfAN69vHQsvf7t8+8/B/xLBvvsHyCKAUDwVyPBZYD9d/cYRJPxZj6BVJsbDAUl6JNOAJ8R4HWFrb4S5eO38i554lgUxIAb/NgFotoPgSGXpwLLYE8FAT2lBREqmfhROs0rCLIp7Ql4RJX3xnBUzod2YCZJSVyZXlVcUU6SF5OTkVVlwFRRiricMpWZpEyyxYHJqCmKU3gwClUOyszat91P2rNHH56NNczWUkzXBQPqQnr9qXWJ1TxJxR2KjTZd/bs9Ost1A1g7Oq+yUUjymCTtKqKmKkuiYPlXeaJVlRN6bqfFMnLgm9QkbEuSlOxIGHXH3tiaBhrz/jP2AQI=) format('woff2');font-weight:400 700;font-display:block}</style>
+    <text x="42" y="58" fill="#1E0B0C" font-family="JM,monospace" font-size="24" font-weight="700">projects</text>
+    <text x="1238" y="58" fill="#7A5E5A" font-family="JM,monospace" font-size="14" text-anchor="end">selected repositories</text>
+</svg>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub profile cards preview</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #d8d4d1; font-family: system-ui, sans-serif; }
+    main { width: 1280px; max-width: calc(100% - 32px); margin: 24px auto; }
+    .mode { display: inline-block; margin: 12px 12px 12px 0; padding: 8px 12px; background: white; border-radius: 6px; }
+    .dark { background: #080506; padding: 16px; }
+    .light { background: #fff; padding: 16px; }
+    picture, img { display: block; max-width: 100%; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mode">Light</div><section class="light" id="light"></section>
+    <div class="mode">Dark</div><section class="dark" id="dark"></section>
+  </main>
+  <script>
+    const names = ["header","about","stack","stats","languages","streak","projects-heading","project-1","project-2","project-3","project-4","link-instagram","link-github","link-linkedin","link-email","footer"];
+    for (const name of names) {
+      document.querySelector("#light").insertAdjacentHTML("beforeend", `<img alt="${name} card" src="/profile/cards/${name}-light.svg" style="margin-bottom:8px">`);
+      document.querySelector("#dark").insertAdjacentHTML("beforeend", `<img alt="${name} card" src="/profile/cards/${name}-dark.svg" style="margin-bottom:8px">`);
+    }
+  </script>
+</body>
+</html>

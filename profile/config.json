@@ -1,0 +1,67 @@
+{
+  "username": "awaisraza615",
+  "name": "Awais",
+  "role": "Full stack developer who builds cinematic portfolio sites",
+  "location": "Pakistan",
+  "photo": "../avatar.jpeg",
+  "about": [
+    "Building cinematic portfolio experiences",
+    "Learning systems and modern web engineering",
+    "Shipped a GitHub profile README",
+    "Started coding in 2024"
+  ],
+  "stack": [
+    "JavaScript",
+    "TypeScript",
+    "Node.js",
+    "React",
+    "Next.js",
+    "Python",
+    "FastAPI",
+    "PostgreSQL",
+    "MongoDB",
+    "Docker",
+    "Git",
+    "GitHub",
+    "HTML5",
+    "CSS",
+    "Tailwind CSS",
+    "Linux"
+  ],
+  "projects": [
+    {
+      "name": "awaisraza615",
+      "link": "https://github.com/awaisraza615/awaisraza615",
+      "description": "Animated GitHub profile README",
+      "language": "JavaScript",
+      "tags": ["Profile", "SVG", "Automation"]
+    },
+    {
+      "name": "portfolio",
+      "link": "https://github.com/awaisraza615/portfolio",
+      "description": "Cinematic personal portfolio",
+      "language": "TypeScript",
+      "tags": ["Next.js", "Motion"]
+    },
+    {
+      "name": "api-lab",
+      "link": "https://github.com/awaisraza615/api-lab",
+      "description": "FastAPI service experiments",
+      "language": "Python",
+      "tags": ["FastAPI", "REST"]
+    },
+    {
+      "name": "card-studio",
+      "link": "https://github.com/awaisraza615/card-studio",
+      "description": "Square-based visual components",
+      "language": "JavaScript",
+      "tags": ["SVG", "UI"]
+    }
+  ],
+  "links": {
+    "instagram": "https://instagram.com/",
+    "github": "https://github.com/awaisraza615",
+    "linkedin": "https://linkedin.com/",
+    "email": "mailto:you@example.com"
+  }
+}

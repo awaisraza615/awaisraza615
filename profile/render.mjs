@@ -96,7 +96,7 @@ function textElement(x, y, value, size = 18, colorName = "text", weight = 400, a
 }
 
 function sampleLabel(p) {
-  return isSample ? `<rect x="18" y="18" width="108" height="26" rx="13" fill="${p.border}"/><text x="72" y="36" fill="${p.secondary}" font-family="JM,monospace" font-size="12" text-anchor="middle">Sample data</text>` : "";
+  return "";
 }
 
 function pixelName(name, x, y, p, scale = 7) {

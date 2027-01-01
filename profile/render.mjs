@@ -15,11 +15,14 @@ const sample = {
   calendar: {
     totalContributions: 1248,
     weeks: Array.from({ length: 52 }, (_, w) => ({
-      contributionDays: Array.from({ length: 7 }, (_, d) => ({
-        date: `2026-${String(w + 1).padStart(2, "0")}-${String(d + 1).padStart(2, "0")}`,
-        contributionCount: (w * 7 + d) % 11 === 0 ? 0 : ((w + d) % 7) + 1,
-        weekday: d
-      }))
+      contributionDays: Array.from({ length: 7 }, (_, d) => {
+        const date = new Date(Date.UTC(2026, 0, 1 + w * 7 + d));
+        return {
+          date: date.toISOString().slice(0, 10),
+          contributionCount: (w * 7 + d) % 11 === 0 ? 0 : ((w + d) % 7) + 1,
+          weekday: d
+        };
+      })
     }))
   },
   commits: 684,
@@ -281,9 +284,11 @@ async function statsCard(mode) {
   let bars = "";
   stats.forEach((s, i) => {
     const x = 48 + i * 112;
-    const logh = 35 + Math.log10(s[1] + 1) / Math.log10(max + 1) * 210;
+    const logh = s[1] === 0
+      ? 18
+      : 42 + Math.log10(s[1] + 1) / Math.log10(max + 1) * 198;
     const blockCount = Math.max(2, Math.round(logh / 18));
-    bars += `<text x="${x + 38}" y="${314 - logh}" fill="${p.text}" font-family="JM,monospace" font-size="16" font-weight="700" text-anchor="middle">${s[1]}</text>`;
+    bars += `<text x="${x + 38}" y="${294 - logh}" fill="${p.text}" font-family="JM,monospace" font-size="16" font-weight="700" text-anchor="middle">${s[1]}</text>`;
     for (let b = 0; b < blockCount; b++) {
       bars += `<rect class="pop" style="animation-delay:${i * 0.12 + b * 0.035}s" x="${x}" y="${300 - b * 18}" width="76" height="14" rx="3" fill="${p.shades[Math.min(4, b % 5)]}"/>`;
     }
@@ -324,6 +329,18 @@ async function streakCard(mode) {
   const days = calendar.flatMap(w => w.contributionDays);
   const fontCSS = await fontStyle(days.map(d => d.date).join(" ") + "streak contributions total longest");
   let squares = "";
+  let monthLabels = "";
+  const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  let lastMonth = -1;
+  calendar.forEach((week, weekIndex) => {
+    const firstDay = week.contributionDays?.[0]?.date;
+    if (!firstDay) return;
+    const month = new Date(`${firstDay}T00:00:00Z`).getUTCMonth();
+    if (month !== lastMonth) {
+      monthLabels += `<text x="${42 + weekIndex * 14}" y="74" fill="${p.secondary}" font-family="JM,monospace" font-size="11">${monthNames[month]}</text>`;
+      lastMonth = month;
+    }
+  });
   let longestStart = 0, longestLength = 0, run = 0, runStart = 0;
   days.forEach((day, i) => {
     if (day.contributionCount > 0) {
@@ -354,7 +371,7 @@ async function streakCard(mode) {
   for (let i = days.length - 1; i >= 0 && days[i]?.contributionCount > 0; i--) current++;
   const longestEnd = longestStart + longest - 1;
   const formatDate = (index) => days[index]?.date
-    ? new Date(`${days[index].date}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })
+    ? new Date(`${days[index].date}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })
     : "";
   const stats = [
     ["total contributions", total],
@@ -372,7 +389,7 @@ async function streakCard(mode) {
       ${date ? `<text x="800" y="${y + 48}" fill="${p.secondary}" font-family="JM,monospace" font-size="12">${esc(date)}</text>` : ""}`;
   });
   return baseSvg(1280, 400, mode, "", `<style>${fontCSS}</style>
-    <text x="42" y="48" fill="${p.text}" font-family="JM,monospace" font-size="20" font-weight="700">contribution graph</text>${sampleLabel(p)}${squares}${right}`);
+    <text x="42" y="48" fill="${p.text}" font-family="JM,monospace" font-size="20" font-weight="700">contribution graph</text>${sampleLabel(p)}${monthLabels}${squares}${right}`);
 }
 
 async function headingCard(mode) {

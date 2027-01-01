@@ -445,7 +445,11 @@ const linkNames = [
   ["email", "Email"]
 ];
 const links = `<p align="center">
-${linkNames.map(([key, label]) => `<a href="${esc(config.links[key])}" aria-label="${label}">${picture(`link-${key}`, `${label} link button`, "23%")}</a>`).join("\n")}
+${linkNames.map(([key, label]) => {
+  const card = picture(`link-${key}`, `${label} link button`, "23%");
+  const url = config.links[key];
+  return url ? `<a href="${esc(url)}" aria-label="${label}">${card}</a>` : card;
+}).join("\n")}
 </p>`;
 
 // Links are separate cards, as required by GitHub's SVG rules.

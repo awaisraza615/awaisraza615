@@ -1,67 +1,67 @@
 {
   "username": "awaisraza615",
   "name": "Awais",
-  "role": "Full stack developer who builds cinematic portfolio sites",
-  "location": "Pakistan",
+  "role": "Lecturer, iOS engineer and AI/LLM researcher",
+  "location": "Karachi, Pakistan",
   "photo": "../avatar.jpeg",
   "about": [
-    "Building cinematic portfolio experiences",
-    "Learning systems and modern web engineering",
-    "Shipped a GitHub profile README",
-    "Started coding in 2024"
+    "Lecturing in AI, gaming and software engineering",
+    "Researching LLM-based software engineering",
+    "Shipped banking apps with Swift and XCFrameworks",
+    "Started building Android apps in 2020"
   ],
   "stack": [
-    "JavaScript",
-    "TypeScript",
-    "Node.js",
-    "React",
-    "Next.js",
+    "Swift",
+    "Kotlin",
+    "Java",
     "Python",
+    "JavaScript",
+    "C++",
     "FastAPI",
-    "PostgreSQL",
-    "MongoDB",
-    "Docker",
+    "LangChain",
+    "OpenAI",
+    "Android",
+    "Xcode",
     "Git",
     "GitHub",
-    "HTML5",
-    "CSS",
-    "Tailwind CSS",
-    "Linux"
+    "Firebase",
+    "Docker",
+    "PostgreSQL"
   ],
   "projects": [
     {
-      "name": "awaisraza615",
-      "link": "https://github.com/awaisraza615/awaisraza615",
-      "description": "Animated GitHub profile README",
-      "language": "JavaScript",
-      "tags": ["Profile", "SVG", "Automation"]
+      "name": "Dubai Islamic",
+      "link": "https://apps.apple.com/ae/app/dib-alt-mobile-banking-app/id739758144",
+      "description": "Banking journeys and Open Finance",
+      "language": "Swift",
+      "tags": ["iOS", "Banking", "XCFramework"]
     },
     {
-      "name": "portfolio",
-      "link": "https://github.com/awaisraza615/portfolio",
-      "description": "Cinematic personal portfolio",
-      "language": "TypeScript",
-      "tags": ["Next.js", "Motion"]
+      "name": "Savyour",
+      "link": "https://apps.apple.com/us/app/savyour-cashback-discounts/id1237114277",
+      "description": "Cashback and AI-powered discounts",
+      "language": "Swift",
+      "tags": ["iOS", "AI", "Wallet"]
     },
     {
-      "name": "api-lab",
-      "link": "https://github.com/awaisraza615/api-lab",
-      "description": "FastAPI service experiments",
-      "language": "Python",
-      "tags": ["FastAPI", "REST"]
+      "name": "Lechef",
+      "link": "https://apps.apple.com/ca/app/lechef/id6737169469",
+      "description": "Workplace nutrition and catering",
+      "language": "Swift",
+      "tags": ["iOS", "Wellness", "Nutrition"]
     },
     {
-      "name": "card-studio",
-      "link": "https://github.com/awaisraza615/card-studio",
-      "description": "Square-based visual components",
-      "language": "JavaScript",
-      "tags": ["SVG", "UI"]
+      "name": "Document Scanner",
+      "link": "https://play.google.com/store/apps/details?id=com.camscan.docscan.docscanner.clearscan.documentscanner",
+      "description": "Camera and PDF document scanning",
+      "language": "Java",
+      "tags": ["Android", "OpenCV", "Camera"]
     }
   ],
   "links": {
-    "instagram": "https://instagram.com/",
+    "instagram": "",
     "github": "https://github.com/awaisraza615",
-    "linkedin": "https://linkedin.com/",
-    "email": "mailto:you@example.com"
+    "linkedin": "https://www.linkedin.com/in/awaisrazaum/",
+    "email": "mailto:awaisraza615@gmail.com"
   }
 }
